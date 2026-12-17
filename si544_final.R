@@ -450,4 +450,63 @@ spatial_tab2 <- tibble(
 spatial_tab2
 write_csv(spatial_tab2, "output/table_spatial_models.csv")
 
+# ---- 9. Charts for the presentation slides (NEW) ----------------------------
+# Same results as above, drawn in the slide colors. Saved as output/slide_*.png.
+TEAL <- "#0F766E"; TINT <- "#CFE7E3"; GREY <- "#9CA3AF"; INK <- "#1F2937"; BG <- "#FAFAFA"
+slide_theme <- theme_minimal(base_size = 13) +
+  theme(plot.background = element_rect(fill = BG, colour = NA),
+        panel.grid.minor = element_blank(), panel.grid.major.x = element_blank(),
+        axis.text = element_text(colour = INK), axis.title = element_text(colour = INK),
+        strip.text = element_text(face = "bold", size = 13, hjust = 0, colour = INK),
+        plot.title = element_text(face = "bold", size = 13, colour = INK))
+
+# 9a. Distributions of the outcome and of walkability
+h_lpa <- ggplot(dat, aes(lpa)) +
+  geom_histogram(binwidth = 2, fill = TINT, colour = TEAL, linewidth = 0.3) +
+  geom_vline(xintercept = mean(dat$lpa), linetype = "dashed", colour = INK) +
+  annotate("text", x = mean(dat$lpa) + 1, y = Inf, vjust = 1.5, hjust = 0, colour = INK, size = 4,
+           label = sprintf("Mean %.1f%%", mean(dat$lpa))) +
+  labs(title = "No leisure-time physical activity (%)",
+       x = "% of adults in the tract", y = "Number of tracts") + slide_theme
+h_walk <- ggplot(dat, aes(walk)) +
+  geom_histogram(binwidth = 0.75, fill = "grey88", colour = "grey45", linewidth = 0.3) +
+  geom_vline(xintercept = mean(dat$walk), linetype = "dashed", colour = INK) +
+  annotate("text", x = mean(dat$walk) + 0.4, y = Inf, vjust = 1.5, hjust = 0, colour = INK, size = 4,
+           label = sprintf("Mean %.1f", mean(dat$walk))) +
+  labs(title = "National Walkability Index (1 to 20)",
+       x = "Population-weighted tract score", y = "Number of tracts") + slide_theme
+ggsave("output/slide_histograms.png", h_lpa | h_walk, width = 9, height = 3, dpi = 300, bg = BG)
+
+# 9b. Walkability coefficient across models (dot and 95% CI)
+coef_plot_dat <- bind_rows(
+  read_csv("output/table1_walk_by_model.csv", show_col_types = FALSE) %>%
+    slice(1:4) %>% transmute(model, est = walk_est, lo = lo_hc3, hi = hi_hc3),
+  read_csv("output/table_spatial_models.csv", show_col_types = FALSE) %>%
+    slice(2:4) %>% transmute(model, est = walk_est, lo, hi)) %>%
+  mutate(label = c("1: walkability only", "2: + log income", "3: + median age",
+                   "4: income spline (main)", "4, SE clustered by county",
+                   "4 + county fixed effects", "Spatial error model"),
+         label = factor(label, levels = rev(label)),
+         main = label == "4: income spline (main)")
+coef_plot <- ggplot(coef_plot_dat, aes(est, label, colour = main)) +
+  geom_vline(xintercept = 0, colour = "grey50") +
+  geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0.25, linewidth = 0.8) +
+  geom_point(size = 3.2) +
+  scale_colour_manual(values = c(`FALSE` = "grey45", `TRUE` = TEAL), guide = "none") +
+  labs(x = "Walkability coefficient with 95% CI", y = NULL) +
+  slide_theme + theme(panel.grid.major.y = element_blank(), panel.grid.major.x = element_line(colour = "grey90"))
+ggsave("output/slide_coefficients.png", coef_plot, width = 5.9, height = 3.1, dpi = 300, bg = BG)
+
+# 9c. Walkability and inactivity by income tercile (box plots)
+box_dat <- dat %>%
+  mutate(tercile = factor(c("Low", "Middle", "High")[inc_tercile], levels = c("Low", "Middle", "High"))) %>%
+  dplyr::select(tercile, `Walkability index` = walk, `No leisure-time PA (%)` = lpa) %>%
+  pivot_longer(-tercile)
+box_plot <- ggplot(box_dat, aes(tercile, value, fill = tercile == "Low")) +
+  geom_boxplot(width = 0.55, outlier.size = 0.6, outlier.alpha = 0.4, colour = INK, linewidth = 0.4) +
+  facet_wrap(~ factor(name, levels = c("Walkability index", "No leisure-time PA (%)")), scales = "free_y") +
+  scale_fill_manual(values = c(`FALSE` = "grey88", `TRUE` = TINT), guide = "none") +
+  labs(x = "Household income tercile (810 tracts each)", y = NULL) + slide_theme
+ggsave("output/slide_boxplots.png", box_plot, width = 9, height = 3, dpi = 300, bg = BG)
+
 sink()   # NEW: stop copying output to output/results.txt
