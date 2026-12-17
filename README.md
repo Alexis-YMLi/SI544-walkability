@@ -12,7 +12,7 @@ SI 544 Final Project, Yumeng Li, University of Michigan, December 2026
 |---|---|
 | `si544_final.R` | The full analysis. Runs start to finish and writes every figure and table to `output/`. |
 | `places_tract_2025_MI.csv` | CDC PLACES 2025, census tract, Michigan rows |
-| `EPA_SLD_v3_MI.csv` | EPA Smart Location Database v3, Michigan block groups, with a rebuilt `GEOID_bg` column |
+| `EPA_SLD_v3_MI.csv.gz` | EPA Smart Location Database v3, Michigan block groups, with a rebuilt `GEOID_bg` column (gzipped to fit GitHub's upload limit; the script reads it directly, no need to unzip) |
 | `acs2023_MI_tract.csv` | ACS 2019–2023 5-year estimates: median household income (B19013) and median age (B01002) |
 | `output/` | Figures, regression tables and the printed log (`results.txt`) |
 
@@ -25,7 +25,7 @@ SI 544 Final Project, Yumeng Li, University of Michigan, December 2026
 ## How to run
 
 1. Install R (and optionally RStudio).
-2. Download this repository and keep the three CSV files in the same folder as `si544_final.R`.
+2. Download this repository (green **Code** button → **Download ZIP**) and keep the data files in the same folder as `si544_final.R`.
 3. Open `si544_final.R` in RStudio and click **Source**. Missing packages are installed automatically.
 4. Results appear in `output/`; the full printed log is `output/results.txt`.
 

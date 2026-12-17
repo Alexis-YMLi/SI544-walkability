@@ -55,7 +55,9 @@ nrow(places)                                       # proposal says 2,904
 # Michigan subset (STATEFP == 26) of the national file with one added column, GEOID_bg,
 # rebuilt as STATEFP(2) + COUNTYFP(3) + TRACTCE(6) + BLKGRPCE(1). All other columns are unchanged.
 # Document this in Data & Methods and in the Error audit.
-epa_raw <- read_csv("EPA_SLD_v3_MI.csv",
+# The GitHub copy is gzipped (EPA_SLD_v3_MI.csv.gz) to fit the upload limit; read_csv reads either file.
+epa_file <- if (file.exists("EPA_SLD_v3_MI.csv")) "EPA_SLD_v3_MI.csv" else "EPA_SLD_v3_MI.csv.gz"
+epa_raw <- read_csv(epa_file,
                     col_select = c(GEOID_bg, STATEFP, COUNTYFP, TRACTCE, BLKGRPCE, TotPop, NatWalkInd),
                     col_types = cols(.default = col_character()))
 # NEW: rebuild the ID again in R so the step is reproducible from the original columns
