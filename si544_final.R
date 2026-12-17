@@ -340,7 +340,8 @@ wayne_tab
 write_csv(wayne_tab, "output/table_wayne_interaction.csv")
 
 # ---- 6. Diagnostics --------------------------------------------------------
-par(mfrow = c(2, 2)); plot(m2); par(mfrow = c(1, 1))   # residuals, QQ, leverage
+# NEW: the 2x2 diagnostic plots are written straight to a file. Drawing them in RStudio's
+# Plots pane stopped the script with "figure margins too large" when the pane was small.
 png("output/fig4_diagnostics_m2.png", width = 2000, height = 2000, res = 300)  # NEW
 par(mfrow = c(2, 2)); plot(m2); dev.off()
 vif(m2)
