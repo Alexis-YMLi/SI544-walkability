@@ -12,7 +12,7 @@
 
 # ---- 0. Packages ----------------------------------------------------------
 # NEW: install any missing packages automatically
-pkgs <- c("tidyverse", "car", "sandwich", "lmtest", "tidycensus")
+pkgs <- c("tidyverse", "car", "sandwich", "lmtest", "tidycensus", "patchwork")
 missing_pkgs <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)]
 if (length(missing_pkgs) > 0) install.packages(missing_pkgs, repos = "https://cloud.r-project.org")
 # install.packages(c("tigris", "sf", "spdep"))                    # only for optional Moran's I
@@ -158,6 +158,24 @@ ggsave("output/fig1_walk_vs_lpa.png", p1, width = 6, height = 4, dpi = 300)   # 
 ggsave("output/fig2_income_vs_lpa.png", p2, width = 6, height = 4, dpi = 300) # NEW
 ggsave("output/fig3_income_vs_walk.png", p3, width = 6, height = 4, dpi = 300)# NEW
 cor(dat[, c("lpa", "walk", "log_inc", "med_age")])
+
+# NEW 4b. Figure 1 for the report: the three panels side by side, journal style
+library(patchwork)
+paper_theme <- theme_classic(base_size = 9, base_family = "serif") +
+  theme(plot.tag = element_text(face = "bold", size = 9),
+        axis.title = element_text(size = 8.5), axis.text = element_text(size = 7.5, colour = "black"))
+inc_axis <- scale_x_log10(breaks = c(10000, 20000, 40000, 80000, 160000),
+                          labels = c("$10k", "$20k", "$40k", "$80k", "$160k"))
+pt  <- geom_point(size = 0.4, alpha = 0.3, colour = "grey35", stroke = 0)
+fit <- geom_smooth(method = "gam", formula = y ~ s(x, bs = "cs"), colour = "black", fill = "grey70", linewidth = 0.6)
+f1a <- ggplot(dat, aes(walk, lpa)) + pt + fit + paper_theme +
+  labs(x = "Walkability index", y = "No leisure-time PA (%)")
+f1b <- ggplot(dat, aes(income, lpa)) + pt + fit + inc_axis + paper_theme +
+  labs(x = "Median income (log scale)", y = "No leisure-time PA (%)")
+f1c <- ggplot(dat, aes(income, walk)) + pt + fit + inc_axis + paper_theme +
+  labs(x = "Median income (log scale)", y = "Walkability index")
+fig1 <- (f1a | f1b | f1c) + plot_annotation(tag_levels = "a", tag_prefix = "(", tag_suffix = ")")
+ggsave("output/figure1_report.png", fig1, width = 6.5, height = 2.3, dpi = 600, bg = "white")
 
 # ---- 5. Models -------------------------------------------------------------
 m1    <- lm(lpa ~ walk, data = dat)                            # walkability only

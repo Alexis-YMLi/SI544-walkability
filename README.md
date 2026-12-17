@@ -14,7 +14,7 @@ SI 544 Final Project, Yumeng Li, University of Michigan, December 2026
 | `places_tract_2025_MI.csv` | CDC PLACES 2025, census tract, Michigan rows |
 | `EPA_SLD_v3_MI.csv.gz` | EPA Smart Location Database v3, Michigan block groups, with a rebuilt `GEOID_bg` column (gzipped to fit GitHub's upload limit; the script reads it directly, no need to unzip) |
 | `acs2023_MI_tract.csv` | ACS 2019–2023 5-year estimates: median household income (B19013) and median age (B01002) |
-| `output/` | Figures, regression tables and the printed log (`results.txt`) |
+| `output/` | Figures (`figure1_report.png` is Figure 1 of the report), regression tables and the printed log (`results.txt`) |
 
 ## Data sources
 
