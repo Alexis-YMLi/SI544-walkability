@@ -1,0 +1,396 @@
+ [1] "StateAbbr"              "StateDesc"              "CountyName"            
+ [4] "CountyFIPS"             "TractFIPS"              "TotalPopulation"       
+ [7] "TotalPop18plus"         "ACCESS2_CrudePrev"      "ACCESS2_Crude95CI"     
+[10] "ARTHRITIS_CrudePrev"    "ARTHRITIS_Crude95CI"    "BINGE_CrudePrev"       
+[13] "BINGE_Crude95CI"        "BPHIGH_CrudePrev"       "BPHIGH_Crude95CI"      
+[16] "BPMED_CrudePrev"        "BPMED_Crude95CI"        "CANCER_CrudePrev"      
+[19] "CANCER_Crude95CI"       "CASTHMA_CrudePrev"      "CASTHMA_Crude95CI"     
+[22] "CHD_CrudePrev"          "CHD_Crude95CI"          "CHECKUP_CrudePrev"     
+[25] "CHECKUP_Crude95CI"      "CHOLSCREEN_CrudePrev"   "CHOLSCREEN_Crude95CI"  
+[28] "COLON_SCREEN_CrudePrev" "COLON_SCREEN_Crude95CI" "COPD_CrudePrev"        
+[31] "COPD_Crude95CI"         "CSMOKING_CrudePrev"     "CSMOKING_Crude95CI"    
+[34] "DENTAL_CrudePrev"       "DENTAL_Crude95CI"       "DEPRESSION_CrudePrev"  
+[37] "DEPRESSION_Crude95CI"   "DIABETES_CrudePrev"     "DIABETES_Crude95CI"    
+[40] "GHLTH_CrudePrev"        "GHLTH_Crude95CI"        "HIGHCHOL_CrudePrev"    
+[43] "HIGHCHOL_Crude95CI"     "LPA_CrudePrev"          "LPA_Crude95CI"         
+[46] "MAMMOUSE_CrudePrev"     "MAMMOUSE_Crude95CI"     "MHLTH_CrudePrev"       
+[49] "MHLTH_Crude95CI"        "OBESITY_CrudePrev"      "OBESITY_Crude95CI"     
+[52] "PHLTH_CrudePrev"        "PHLTH_Crude95CI"        "SLEEP_CrudePrev"       
+[55] "SLEEP_Crude95CI"        "STROKE_CrudePrev"       "STROKE_Crude95CI"      
+[58] "TEETHLOST_CrudePrev"    "TEETHLOST_Crude95CI"    "HEARING_CrudePrev"     
+[61] "HEARING_Crude95CI"      "VISION_CrudePrev"       "VISION_Crude95CI"      
+[64] "COGNITION_CrudePrev"    "COGNITION_Crude95CI"    "MOBILITY_CrudePrev"    
+[67] "MOBILITY_Crude95CI"     "SELFCARE_CrudePrev"     "SELFCARE_Crude95CI"    
+[70] "INDEPLIVE_CrudePrev"    "INDEPLIVE_Crude95CI"    "DISABILITY_CrudePrev"  
+[73] "DISABILITY_Crude95CI"   "LONELINESS_CrudePrev"   "LONELINESS_Crude95CI"  
+[76] "FOODSTAMP_CrudePrev"    "FOODSTAMP_Crude95CI"    "FOODINSECU_CrudePrev"  
+[79] "FOODINSECU_Crude95CI"   "HOUSINSECU_CrudePrev"   "HOUSINSECU_Crude95CI"  
+[82] "SHUTUTILITY_CrudePrev"  "SHUTUTILITY_Crude95CI"  "LACKTRPT_CrudePrev"    
+[85] "LACKTRPT_Crude95CI"     "EMOTIONSPT_CrudePrev"   "EMOTIONSPT_Crude95CI"  
+[88] "Geolocation"           
+[1] "LPA_CrudePrev" "LPA_Crude95CI"
+[1] 2904
+[1] 8205
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  1.000   5.333   7.500   7.963  10.333  19.167 
+[1] "GEOID"    "NAME"     "incomeE"  "incomeM"  "med_ageE" "med_ageM"
+[1] 3017
+[1] 147
+[1] 1
+[1] 3017
+[1] 104
+[1] 2813
+# A tibble: 5 x 2
+  stage                       n
+  <chr>                   <int>
+1 PLACES MI tracts         2904
+2 matched EPA walkability  2454
+3 matched ACS income       2454
+4 matched ACS median age   2454
+5 final (no missing)       2430
+[1] 450
+# A tibble: 2 x 4
+  in_final     n mean_lpa sd_lpa
+  <lgl>    <int>    <dbl>  <dbl>
+1 FALSE      474     25.9   7.84
+2 TRUE      2430     26.3   8.04
+      lpa             walk            income          med_age     
+ Min.   :10.20   Min.   : 1.966   Min.   :  7401   Min.   :18.50  
+ 1st Qu.:20.80   1st Qu.: 5.542   1st Qu.: 51312   1st Qu.:36.12  
+ Median :25.30   Median : 7.460   Median : 68242   Median :41.20  
+ Mean   :26.32   Mean   : 7.941   Mean   : 73799   Mean   :41.45  
+ 3rd Qu.:29.80   3rd Qu.: 9.784   3rd Qu.: 88945   3rd Qu.:46.50  
+ Max.   :55.80   Max.   :19.167   Max.   :250001   Max.   :66.20  
+               lpa       walk    log_inc    med_age
+lpa      1.0000000  0.2844971 -0.8567342 -0.2527691
+walk     0.2844971  1.0000000 -0.3625925 -0.4506710
+log_inc -0.8567342 -0.3625925  1.0000000  0.3006341
+med_age -0.2527691 -0.4506710  0.3006341  1.0000000
+
+Call:
+lm(formula = lpa ~ walk, data = dat)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-19.2443  -5.2404  -0.2418   4.3560  29.0200 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept) 20.63318    0.41902   49.24   <2e-16 ***
+walk         0.71585    0.04895   14.62   <2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 7.708 on 2428 degrees of freedom
+Multiple R-squared:  0.08094,	Adjusted R-squared:  0.08056 
+F-statistic: 213.8 on 1 and 2428 DF,  p-value: < 2.2e-16
+
+
+Call:
+lm(formula = lpa ~ walk + log_inc, data = dat)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-20.8322  -2.1795  -0.0555   2.1411  20.3879 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept) 200.46331    2.33572  85.825  < 2e-16 ***
+walk         -0.07575    0.02822  -2.684  0.00732 ** 
+log_inc     -15.61692    0.20190 -77.352  < 2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 4.142 on 2427 degrees of freedom
+Multiple R-squared:  0.7348,	Adjusted R-squared:  0.7346 
+F-statistic:  3362 on 2 and 2427 DF,  p-value: < 2.2e-16
+
+
+Call:
+lm(formula = lpa ~ walk + log_inc + med_age, data = dat)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-20.8658  -2.1612  -0.0445   2.1337  20.3419 
+
+Coefficients:
+              Estimate Std. Error t value Pr(>|t|)    
+(Intercept) 200.597432   2.346823  85.476  < 2e-16 ***
+walk         -0.082766   0.030577  -2.707  0.00684 ** 
+log_inc     -15.596775   0.204726 -76.183  < 2e-16 ***
+med_age      -0.007293   0.012224  -0.597  0.55083    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 4.142 on 2426 degrees of freedom
+Multiple R-squared:  0.7348,	Adjusted R-squared:  0.7345 
+F-statistic:  2241 on 3 and 2426 DF,  p-value: < 2.2e-16
+
+
+Call:
+lm(formula = lpa ~ walk + I(walk^2) + log_inc + med_age, data = dat)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-20.607  -2.180  -0.028   2.140  20.334 
+
+Coefficients:
+              Estimate Std. Error t value Pr(>|t|)    
+(Intercept) 200.504752   2.358644  85.008   <2e-16 ***
+walk         -0.033509   0.126921  -0.264    0.792    
+I(walk^2)    -0.002773   0.006935  -0.400    0.689    
+log_inc     -15.606277   0.206136 -75.709   <2e-16 ***
+med_age      -0.007044   0.012242  -0.575    0.565    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 4.143 on 2425 degrees of freedom
+Multiple R-squared:  0.7348,	Adjusted R-squared:  0.7344 
+F-statistic:  1680 on 4 and 2425 DF,  p-value: < 2.2e-16
+
+                   2.5 %       97.5 %
+(Intercept) 195.99544866 205.19941631
+walk         -0.14272595  -0.02280599
+log_inc     -15.99823142 -15.19531782
+med_age      -0.03126313   0.01667762
+Analysis of Variance Table
+
+Model 1: lpa ~ walk + log_inc + med_age
+Model 2: lpa ~ walk + I(walk^2) + log_inc + med_age
+  Res.Df   RSS Df Sum of Sq      F Pr(>F)
+1   2426 41624                           
+2   2425 41621  1    2.7444 0.1599 0.6893
+
+t test of coefficients:
+
+               Estimate  Std. Error  t value Pr(>|t|)    
+(Intercept) 200.5974325   2.8151265  71.2570  < 2e-16 ***
+walk         -0.0827660   0.0346997  -2.3852  0.01715 *  
+log_inc     -15.5967746   0.2318625 -67.2673  < 2e-16 ***
+med_age      -0.0072928   0.0141577  -0.5151  0.60653    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+                   2.5 %       97.5 %
+(Intercept) 195.07713174 206.11773324
+walk         -0.15081010  -0.01472184
+log_inc     -16.05144364 -15.14210560
+med_age      -0.03505528   0.02046978
+# A tibble: 3 x 4
+  model                       est     lo      hi
+  <chr>                     <dbl>  <dbl>   <dbl>
+1 m1: walk only            0.716   0.620  0.812 
+2 m_inc: walk + income    -0.0758 -0.131 -0.0204
+3 m2: walk + income + age -0.0828 -0.143 -0.0228
+# A tibble: 3 x 8
+  model                     n walk_est walk_se_hc3 lo_hc3  hi_hc3    p_hc3    r2
+  <chr>                 <int>    <dbl>       <dbl>  <dbl>   <dbl>    <dbl> <dbl>
+1 m2: main (linear log~  2430  -0.0828      0.0347 -0.151 -0.0147 1.71e- 2 0.735
+2 m2_ns: spline log in~  2430  -0.193       0.0361 -0.264 -0.122  9.55e- 8 0.755
+3 m2_nowayne: excludin~  1930  -0.321       0.0394 -0.399 -0.244  6.33e-16 0.707
+pdf 
+  2 
+      m2: linear log income m2_ns3: spline df = 3 m2_ns: spline df = 4 (main)
+ [1,]              4.128007              4.109303                    4.112455
+ [2,]              4.370340              4.287418                    4.223140
+ [3,]              4.253601              4.113494                    4.138816
+ [4,]              4.026152              3.853964                    3.853457
+ [5,]              3.866209              3.699492                    3.658356
+ [6,]              4.417067              4.306793                    4.302554
+ [7,]              3.728866              3.568181                    3.549679
+ [8,]              4.238142              4.075986                    4.051044
+ [9,]              4.342562              4.180336                    4.173064
+[10,]              4.035496              3.841201                    3.825626
+      m2_ns5: spline df = 5
+ [1,]              4.109309
+ [2,]              4.146322
+ [3,]              4.132629
+ [4,]              3.839536
+ [5,]              3.612494
+ [6,]              4.296466
+ [7,]              3.527813
+ [8,]              4.004636
+ [9,]              4.170473
+[10,]              3.793264
+# A tibble: 4 x 8
+  model         n_params train_rmse cv_rmse_mean cv_rmse_sd walk_est walk_lo_hc3
+  <chr>            <int>      <dbl>        <dbl>      <dbl>    <dbl>       <dbl>
+1 m2: linear l~        4       4.14         4.14      0.226  -0.0828      -0.151
+2 m2_ns3: spli~        6       3.99         4.00      0.250  -0.180       -0.250
+3 m2_ns: splin~        7       3.98         3.99      0.253  -0.193       -0.264
+4 m2_ns5: spli~        8       3.96         3.96      0.257  -0.195       -0.265
+# i 1 more variable: walk_hi_hc3 <dbl>
+[1] 10
+# A tibble: 8 x 8
+  model                    n walk_est walk_se_hc3 lo_hc3  hi_hc3    p_hc3     r2
+  <chr>                <int>    <dbl>       <dbl>  <dbl>   <dbl>    <dbl>  <dbl>
+1 Model 1: walkabilit~  2430   0.716       0.0573  0.603  0.828  9.70e-35 0.0809
+2 Model 2: + log inco~  2430  -0.0758      0.0335 -0.141 -0.0100 2.39e- 2 0.735 
+3 Model 3: + median a~  2430  -0.0828      0.0347 -0.151 -0.0147 1.71e- 2 0.735 
+4 Model 4 (main): spl~  2430  -0.193       0.0361 -0.264 -0.122  9.55e- 8 0.755 
+5 Model 4 with df = 3   2430  -0.180       0.0359 -0.250 -0.109  6.10e- 7 0.753 
+6 Model 4 with df = 5   2430  -0.195       0.0360 -0.265 -0.124  6.86e- 8 0.758 
+7 Model 3 excluding W~  1930  -0.321       0.0394 -0.399 -0.244  6.33e-16 0.707 
+8 Model 4 excluding W~  1930  -0.396       0.0397 -0.474 -0.318  6.91e-23 0.726 
+# A tibble: 4 x 6
+  variable     mean       sd     min   median      max
+  <chr>       <dbl>    <dbl>   <dbl>    <dbl>    <dbl>
+1 lpa         26.3      8.04   10.2     25.3      55.8
+2 walk         7.94     3.19    1.97     7.46     19.2
+3 income   73799.   33280.   7401    68242    250001  
+4 med_age     41.5      7.81   18.5     41.2      66.2
+# A tibble: 3 x 12
+  model           n walk_est walk_se_hc3 lo_hc3 hi_hc3    p_hc3    r2 income_min
+  <chr>       <int>    <dbl>       <dbl>  <dbl>  <dbl>    <dbl> <dbl>      <dbl>
+1 Low income    810   0.0372      0.0760 -0.112  0.186 6.24e- 1 0.466       7401
+2 Middle inc~   810  -0.318       0.0545 -0.425 -0.211 8.03e- 9 0.235      57159
+3 High income   810  -0.316       0.0422 -0.399 -0.233 1.87e-13 0.497      81019
+# i 3 more variables: income_max <dbl>, mean_lpa <dbl>, mean_walk <dbl>
+                 Estimate Std. Error   t value     Pr(>|t|)
+walk           -0.2117113 0.03380919 -6.261946 4.483904e-10
+walk:log_inc_c -0.3380241 0.10994507 -3.074482 2.132208e-03
+# A tibble: 2 x 5
+  wayne     n mean_lpa mean_walk median_income
+  <lgl> <int>    <dbl>     <dbl>         <dbl>
+1 FALSE  1930     25.0      7.27        70364.
+2 TRUE    500     31.3     10.5         53436.
+# A tibble: 3 x 7
+  group                             n walk_slope se_hc3      lo     hi        p
+  <chr>                         <int>      <dbl>  <dbl>   <dbl>  <dbl>    <dbl>
+1 Outside Wayne County           1930     -0.448 0.0392 -0.525  -0.372 2.83e-30
+2 Inside Wayne County             500      0.139 0.0826 -0.0227  0.301 9.18e- 2
+3 Difference (inside - outside)    NA      0.588 0.0892  0.413   0.762 4.37e-11
+pdf 
+  2 
+    walk  log_inc  med_age 
+1.350997 1.183576 1.289965 
+# A tibble: 192 x 13
+   GEOID_tract   lpa  walk  n_bg   pop income med_age log_inc inc_tercile
+   <chr>       <dbl> <dbl> <int> <dbl>  <dbl>   <dbl>   <dbl>       <int>
+ 1 26065004302  28.9 14.1      2  2781  14775    21.3    9.60           1
+ 2 26161400100  19.1 19.2      1  2377  26538    23.5   10.2            1
+ 3 26061000800  20.2  7.89     4  6520  26920    21.7   10.2            1
+ 4 26077001504  27.7  7.80     3  5120  21250    19.8    9.96           1
+ 5 26073000500  26.7  9.30     3  4213  23818    21.4   10.1            1
+ 6 26163525800  49.8 15.5      2  1802  41969    21.6   10.6            1
+ 7 26163520200  19.7 14.9      2  2981  34257    22.1   10.4            1
+ 8 26161400300  21.1 14.9      3  7146  33056    21.1   10.4            1
+ 9 26161400500  20.9 15.4      5  7293  33972    21.6   10.4            1
+10 26065004100  28.6 16.3      4  5319  23480    21.4   10.1            1
+# i 182 more rows
+# i 4 more variables: log_inc_c <dbl>, wayne <lgl>, std_res <dbl>, cook <dbl>
+                     full      trimmed
+(Intercept) 200.597432487 199.45325976
+walk         -0.082765973  -0.10611951
+log_inc     -15.596774618 -15.38186211
+med_age      -0.007292753  -0.03501471
+(Intercept)        walk     log_inc 
+  29.906254   -0.499690   -2.006847 
+                 2.5 %     97.5 %
+(Intercept) 25.4026752 34.4098337
+walk        -0.5541099 -0.4452702
+log_inc     -2.3961290 -1.6175659
+      walk 
+-0.3979652 
+# A tibble: 10 x 8
+   GEOID_tract   lpa  walk log_inc med_age fitted  resid resid_sq
+   <chr>       <dbl> <dbl>   <dbl>   <dbl>  <dbl>  <dbl>    <dbl>
+ 1 26081011701  21.1 12.8     11.1    37.1   25.9 -4.79    23.0  
+ 2 26099251200  22.8  7.53    11.4    54.8   21.5  1.31     1.72 
+ 3 26163577700  23.8  6.75    11.1    35.7   26.2 -2.43     5.92 
+ 4 26139023600  16.7  6.5     11.9    35.6   14.9  1.76     3.09 
+ 5 26161412300  28.2 10.6     10.9    33.2   29.2 -1.01     1.01 
+ 6 26025003300  36.4  3.60    10.7    34.3   32.9  3.48    12.1  
+ 7 26117971300  26.8  8.74    11.1    37.9   27.2 -0.406    0.165
+ 8 26049012310  34.5 13.1     10.7    32.8   32.9  1.58     2.51 
+ 9 26045021301  27.6  6.34    11.0    38.1   28.0 -0.389    0.151
+10 26163580800  25.8  7.63    11.0    47.3   27.6 -1.80     3.25 
+  (Intercept)          walk       log_inc       med_age 
+200.597432487  -0.082765973 -15.596774618  -0.007292753 
+[1] 2.299096
+[1] 2430
+[1] 5
+
+	Moran I test under randomisation
+
+data:  mi$res_m4  
+weights: lw  
+n reduced by no-neighbour observations  
+
+Moran I statistic standard deviate = 35.292, p-value < 2.2e-16
+alternative hypothesis: greater
+sample estimates:
+Moran I statistic       Expectation          Variance 
+     0.4507778013     -0.0004125413      0.0001634449 
+
+[1] 83
+# A tibble: 2 x 8
+  se_type             walk_est     se     lo      hi        p morans_I  morans_p
+  <chr>                  <dbl>  <dbl>  <dbl>   <dbl>    <dbl>    <dbl>     <dbl>
+1 HC3 (main)            -0.193 0.0361 -0.264 -0.122   8.73e-8    0.451 3.92e-273
+2 Clustered by county   -0.193 0.136  -0.461  0.0742  1.57e-1    0.451 3.92e-273
+package 'TH.data' successfully unpacked and MD5 sums checked
+package 'checkmate' successfully unpacked and MD5 sums checked
+package 'insight' successfully unpacked and MD5 sums checked
+package 'coda' successfully unpacked and MD5 sums checked
+package 'mvtnorm' successfully unpacked and MD5 sums checked
+package 'LearnBayes' successfully unpacked and MD5 sums checked
+package 'multcomp' successfully unpacked and MD5 sums checked
+package 'marginaleffects' successfully unpacked and MD5 sums checked
+package 'spatialreg' successfully unpacked and MD5 sums checked
+
+The downloaded binary packages are in
+	C:\Users\24kCM\AppData\Local\Temp\RtmpWkBmf5\downloaded_packages
+
+Call:errorsarlm(formula = lpa ~ walk + ns(log_inc, df = 4) + med_age, 
+    data = mi_dat, listw = lw, zero.policy = TRUE)
+
+Residuals:
+      Min        1Q    Median        3Q       Max 
+-14.59636  -1.60322  -0.08954   1.46533  15.21405 
+
+Type: error 
+Regions with no neighbours included:
+ 126 581 709 1058 1841 
+Coefficients: (asymptotic standard errors) 
+                        Estimate  Std. Error  z value  Pr(>|z|)
+(Intercept)           55.5329295   1.3321451  41.6868 < 2.2e-16
+walk                  -0.1007305   0.0361396  -2.7873  0.005316
+ns(log_inc, df = 4)1 -28.9768864   1.1532435 -25.1264 < 2.2e-16
+ns(log_inc, df = 4)2 -27.5552412   0.7546519 -36.5138 < 2.2e-16
+ns(log_inc, df = 4)3 -50.2547700   2.5013584 -20.0910 < 2.2e-16
+ns(log_inc, df = 4)4 -28.5933252   0.8671916 -32.9723 < 2.2e-16
+med_age               -0.0250355   0.0096727  -2.5883  0.009646
+
+Lambda: 0.7842, LR test value: 1277.4, p-value: < 2.22e-16
+Asymptotic standard error: 0.013825
+    z-value: 56.724, p-value: < 2.22e-16
+Wald statistic: 3217.6, p-value: < 2.22e-16
+
+Log likelihood: -6164.964 for error model
+ML residual variance (sigma squared): 7.912, (sigma: 2.8128)
+Number of observations: 2430 
+Number of parameters estimated: 9 
+AIC: 12348, (AIC for lm: 13623)
+
+[1] 0.7842008
+
+	Moran I test under randomisation
+
+data:  residuals(sem)  
+weights: lw  
+n reduced by no-neighbour observations  
+
+Moran I statistic standard deviate = -5.5594, p-value = 1
+alternative hypothesis: greater
+sample estimates:
+Moran I statistic       Expectation          Variance 
+    -0.0714965697     -0.0004125413      0.0001634914 
+
+# A tibble: 4 x 6
+  model                                   walk_est     se     lo      hi       p
+  <chr>                                      <dbl>  <dbl>  <dbl>   <dbl>   <dbl>
+1 Model 4, HC3 SE                           -0.193 0.0361 -0.264 -0.122  8.73e-8
+2 Model 4, SE clustered by county           -0.193 0.136  -0.461  0.0742 1.57e-1
+3 Model 4 + county fixed effects, SE clu~   -0.147 0.0544 -0.254 -0.0407 6.78e-3
+4 Spatial error model (Model 4 variables)   -0.101 0.0361 -0.172 -0.0299 5.32e-3
