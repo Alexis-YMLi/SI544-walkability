@@ -1,36 +1,66 @@
 # Walkability and Physical Inactivity in Michigan Census Tracts
 
-SI 544 Final Project, Yumeng Li, University of Michigan, December 2026
+**Yumeng Li** · Master of Urban and Regional Planning, University of Michigan · R, Python, spatial statistics
 
-**Research question:** In Michigan census tracts, is higher walkability associated with a lower share of adults who report no leisure-time physical activity, after controlling for median household income and median age?
+Do people in more walkable neighborhoods get more exercise? Using 2,430 Michigan census tracts, this project links the EPA National Walkability Index to CDC estimates of adults with no leisure-time physical activity, controls for income and age, and then asks where, and through which part of "walkability", the link holds.
 
-**Main result:** In the main model (Model 4, income modeled with a natural spline), a one-point higher National Walkability Index score is associated with a 0.19 percentage point lower inactivity rate (95% CI: −0.264 to −0.122, n = 2,430 tracts). After accounting for spatial autocorrelation (county fixed effects, spatial error model), a more reliable estimate is 0.10 to 0.15 percentage points. The association appears only in middle- and high-income tracts and outside Wayne County.
+![Local walkability slope from a geographically weighted regression](output/extension/map_M3a_gwr_slope.png)
 
-## Files
+*Local slope of inactivity on walkability (geographically weighted regression, 50 nearest tracts). Teal: more walkable tracts have less inactivity. Rust: the reverse. The link holds across most of Michigan but changes sign within the Detroit area.*
 
-| File | What it is |
+## Key findings
+
+1. **Income hides the relationship.** Without controls, more walkable tracts look *less* active (+0.72 points of inactivity per index point), because Michigan's most walkable tracts are also among its lowest-income ones. Adding income alone flips the sign.
+2. **With income and age controlled, the association is negative but small and not settled.** One index point goes with 0.19 percentage points less inactivity (robust 95% CI −0.26 to −0.12), about 0.6 points for one standard deviation. Neighboring tracts share errors (Moran's I = 0.45), and with standard errors clustered by county the interval widens to −0.46 to +0.07. Read this as suggestive evidence, not a firm result.
+3. **Land-use mix carries the link; street connectivity and transit do not.** The index is built from four ranked parts. The two land-use-mix parts (jobs-homes mix, job-type mix) are each linked to about 0.2 points less inactivity per rank, and stay clear of zero even with county-clustered errors. Intersection density shows a weak link, transit access none, partly because EPA had no transit stop data for 77% of tracts and gave them all the lowest rank.
+4. **The index captures more than street design.** Walkable tracts also have lower smoking rates, by about as much as lower inactivity. Street design should do little to smoking, so the walkability coefficient is likely picking up other differences between places. All results are associations.
+5. **Detroit does not follow the state pattern.** Inside Wayne County the walkability slope is +0.14 (95% CI −0.02 to +0.30): no sign of the negative association, and a small positive one cannot be ruled out. Wayne County households are twice as likely to have no car (15% vs 7%); controlling for car ownership moves the slope to +0.06. Walking for transport out of necessity, and street quality the index does not measure, are likely parts of the story.
+
+![Parts of the walkability index](output/extension/fig_E2_index_parts.png)
+
+## Maps
+
+| | |
 |---|---|
-| `si544_final.R` | The full analysis. Runs start to finish and writes every figure and table to `output/`. |
-| `places_tract_2025_MI.csv` | CDC PLACES 2025, census tract, Michigan rows |
-| `EPA_SLD_v3_MI.csv.gz` | EPA Smart Location Database v3, Michigan block groups, with a rebuilt `GEOID_bg` column (gzipped to fit GitHub's upload limit; the script reads it directly, no need to unzip) |
-| `acs2023_MI_tract.csv` | ACS 2019–2023 5-year estimates: median household income (B19013) and median age (B01002) |
-| `output/` | Figures (`figure1_report.png` is Figure 1 of the report), regression tables and the printed log (`results.txt`) |
+| ![Inactivity](output/extension/map_M1a_inactivity.png) | ![Walkability](output/extension/map_M1b_walkability.png) |
+| **Where inactivity is high:** Detroit's core and Flint | **Where walkability is high:** city cores, including much of Detroit |
+| ![Residual clusters](output/extension/map_M2b_lisa_clusters.png) | ![GWR significance](output/extension/map_M3b_gwr_significance.png) |
+| **Where the model misses:** clusters of under-predicted inactivity in Detroit, Flint and Saginaw (local Moran's I) | **Where the local slope is clearly non-zero** (GWR t-statistics, pointwise) |
 
-## Data sources
+## Data
 
-- **Outcome:** CDC PLACES 2025 release, census tract data (GIS friendly format), `LPA_CrudePrev` = % of adults with no leisure-time physical activity. https://data.cdc.gov/d/yjkw-uj5s (filtered to `StateAbbr = MI`)
-- **Walkability:** U.S. EPA Smart Location Database v3, `NatWalkInd` (National Walkability Index, 1–20). https://www.epa.gov/smartgrowth/smart-location-mapping. Block groups are aggregated to tracts with a population-weighted mean.
-- **Controls:** U.S. Census Bureau, American Community Survey 2019–2023 5-year estimates, tables B19013 and B01002, downloaded with the `tidycensus` R package.
+| Source | Variable | Level |
+|---|---|---|
+| [CDC PLACES 2025](https://data.cdc.gov/d/yjkw-uj5s) | % of adults with no leisure-time physical activity (`LPA_CrudePrev`); obesity, diabetes, high blood pressure, depression and smoking for the extension | Census tract |
+| [EPA Smart Location Database v3](https://www.epa.gov/smartgrowth/smart-location-mapping) | National Walkability Index (1-20) and its four ranked parts; households without a car; population density | Block group, averaged to tracts by population |
+| ACS 2019-2023 5-year (tables B19013, B01002) | Median household income, median age | Census tract |
+| Census cartographic boundaries 2023 | Tract polygons for the maps | Census tract |
+
+**Sample:** 2,430 of Michigan's 2,904 PLACES tracts. EPA uses 2010 block groups and PLACES/ACS use 2020 tracts, so tracts whose boundaries changed do not match. The excluded Wayne County tracts have higher inactivity (35.0%) than the included ones (31.3%), so Detroit's hardest-hit areas are under-represented.
+
+## Methods
+
+- **Graded project (`si544_final.R`):** OLS models built step by step (walkability; + log income; + median age; + natural-spline income), HC3 robust standard errors, diagnostics (VIF, Cook's distance, residual plots), 10-fold cross-validation, income-tercile and Wayne County interactions, Moran's I, county-clustered standard errors, county fixed effects and a spatial error model. A simulation with known coefficients checks that the code recovers them.
+- **Extension (`si544_extension.R`):** the walkability index split into its four parts; the same model for five other health outcomes, with smoking as a check on what the index captures; car ownership and the Wayne County slope; metro vs non-metro tracts.
+- **Maps (`si544_maps.R`):** choropleths, residual maps, local Moran's I clusters, and a geographically weighted regression (adaptive bisquare kernel, bandwidth of 50 nearest tracts chosen by leave-one-out cross-validation; written out by hand so each step is visible).
+
+## Repository
+
+| File | What it does |
+|---|---|
+| `si544_final.R` | Graded analysis; writes figures, tables and `results.txt` to `output/` |
+| `si544_extension.R` | Extension analyses; writes to `output/extension/` |
+| `si544_maps.R` | Maps and GWR; run after `si544_extension.R` |
+| `places_tract_2025_MI.csv`, `EPA_SLD_v3_MI.csv.gz`, `acs2023_MI_tract.csv` | Input data (the EPA file is gzipped; R reads it directly) |
+| `output/` | Results of the graded analysis |
+| `output/extension/` | Extension tables (`table_E*.csv`), charts, maps (`map_M*.png`) and printed logs |
 
 ## How to run
 
-1. Install R (and optionally RStudio).
-2. Download this repository (green **Code** button → **Download ZIP**) and keep the data files in the same folder as `si544_final.R`.
-3. Open `si544_final.R` in RStudio and click **Source**. Missing packages are installed automatically.
-4. Results appear in `output/`; the full printed log is `output/results.txt`.
+1. Install R (RStudio optional) and download this repository (**Code → Download ZIP**).
+2. Run `si544_final.R`, then `si544_extension.R`, then `si544_maps.R` (in RStudio: **Source with Echo**). Missing packages install automatically; the maps script downloads tract boundaries with `tigris`.
+3. The ACS file is included, so no Census API key is needed.
 
-The ACS file is already included, so no Census API key is needed. To download it again, delete `acs2023_MI_tract.csv` and store a free key once with `tidycensus::census_api_key("YOUR_KEY", install = TRUE)`. The optional spatial section also uses `tigris`, `sf`, `spdep` and `spatialreg` to download tract boundaries.
+## Feedback that shaped the extension
 
-## Methods in brief
-
-OLS regression with variables added step by step (walkability only; + log income; + median age; + income spline), HC3 robust standard errors, residual diagnostics, VIF and Cook's distance, 10-fold cross-validation, income-tercile and Wayne County interaction models, Moran's I, county-clustered standard errors, county fixed effects and a spatial error model. A simulation with known coefficients checks that the code recovers them (Appendix A of the report).
+The graded version (94%) lost points for stating the conclusion too strongly: the county-clustered interval includes zero, and the Wayne County interval does not rule out a positive association. The findings above are worded with that in mind, and the extension tests where the result is robust (land-use mix) and where it is not (the overall index, Detroit).
