@@ -18,6 +18,24 @@ Do people in more walkable neighborhoods get more exercise? Using 2,430 Michigan
 
 ![Parts of the walkability index](output/extension/fig_E2_index_parts.png)
 
+## Same score, different walk: a 15-minute test
+
+The index gives a neighborhood one number. My instructor suggested checking what that number means on the ground: take two tracts with the same score and map where you can actually walk in 15 minutes (1.2 km on the OpenStreetMap walking network), and see whether a freeway cuts one walk short.
+
+![15-minute walksheds in Ann Arbor and Detroit](output/extension/map_W1_walksheds.png)
+
+| | Ann Arbor, tract 4005 | Detroit, tract 5234 |
+|---|---|---|
+| National Walkability Index | 15.39 | 15.44 |
+| Median household income | $34,000 | $42,000 |
+| Adults with no leisure-time physical activity | 20.9% | 32.8% |
+| Area reachable in 15 minutes | 2.88 km² | 2.42 km² |
+| Share of the 1.2 km circle actually reachable | 64% | 54% |
+| Destinations reached (shops, food, schools, clinics, parks, bus stops) | 362 | 139 |
+| Freeways within 1.2 km | none | I-75, I-96 (Fisher and Jeffries freeways) |
+
+In Detroit the walk reaches 69% of the circle on the start point's side of the freeways but only 19% beyond them, because the trench can only be crossed at a few bridges. The two tracts score the same on the index, yet the Detroit one reaches less than half as many destinations. This is one concrete reason the index can over-state how walkable a place is, and it fits the weak result inside Wayne County. Caveats: two tracts are an illustration, not a test, and OpenStreetMap is mapped in more detail in some places than others (Ann Arbor's sidewalks and shops are well mapped), which can inflate the gap in destinations.
+
 ## Maps
 
 | | |
@@ -35,6 +53,7 @@ Do people in more walkable neighborhoods get more exercise? Using 2,430 Michigan
 | [EPA Smart Location Database v3](https://www.epa.gov/smartgrowth/smart-location-mapping) | National Walkability Index (1-20) and its four ranked parts; households without a car; population density | Block group, averaged to tracts by population |
 | ACS 2019-2023 5-year (tables B19013, B01002) | Median household income, median age | Census tract |
 | Census cartographic boundaries 2023 | Tract polygons for the maps | Census tract |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright) | Walking network and destinations around two example tracts | Street segment |
 
 **Sample:** 2,430 of Michigan's 2,904 PLACES tracts. EPA uses 2010 block groups and PLACES/ACS use 2020 tracts, so tracts whose boundaries changed do not match. The excluded Wayne County tracts have higher inactivity (35.0%) than the included ones (31.3%), so Detroit's hardest-hit areas are under-represented.
 
@@ -42,6 +61,7 @@ Do people in more walkable neighborhoods get more exercise? Using 2,430 Michigan
 
 - **Graded project (`si544_final.R`):** OLS models built step by step (walkability; + log income; + median age; + natural-spline income), HC3 robust standard errors, diagnostics (VIF, Cook's distance, residual plots), 10-fold cross-validation, income-tercile and Wayne County interactions, Moran's I, county-clustered standard errors, county fixed effects and a spatial error model. A simulation with known coefficients checks that the code recovers them.
 - **Extension (`si544_extension.R`):** the walkability index split into its four parts; the same model for five other health outcomes, with smoking as a check on what the index captures; car ownership and the Wayne County slope; metro vs non-metro tracts.
+- **15-minute walksheds (`si544_walksheds.py`, Python/osmnx):** network distance of 1,200 m from the walk-network node nearest each tract centroid, walkshed drawn as the reachable streets buffered by 40 m, destinations counted inside it, and the 1.2 km circle split along freeways to compare the near and far sides.
 - **Maps (`si544_maps.R`):** choropleths, residual maps, local Moran's I clusters, and a geographically weighted regression (adaptive bisquare kernel, bandwidth of 50 nearest tracts chosen by leave-one-out cross-validation; written out by hand so each step is visible).
 
 ## Repository
@@ -51,6 +71,8 @@ Do people in more walkable neighborhoods get more exercise? Using 2,430 Michigan
 | `si544_final.R` | Graded analysis; writes figures, tables and `results.txt` to `output/` |
 | `si544_extension.R` | Extension analyses; writes to `output/extension/` |
 | `si544_maps.R` | Maps and GWR; run after `si544_extension.R` |
+| `si544_walksheds.py` | 15-minute walksheds for the two example tracts (needs `osmnx`, `geopandas`) |
+| `si544_osm_walksheds.json.gz` | OpenStreetMap streets and destinations around the two tracts, from the OSM map API, December 2026 (© OpenStreetMap contributors, ODbL) |
 | `places_tract_2025_MI.csv`, `EPA_SLD_v3_MI.csv.gz`, `acs2023_MI_tract.csv` | Input data (the EPA file is gzipped; R reads it directly) |
 | `output/` | Results of the graded analysis |
 | `output/extension/` | Extension tables (`table_E*.csv`), charts, maps (`map_M*.png`) and printed logs |
@@ -59,7 +81,8 @@ Do people in more walkable neighborhoods get more exercise? Using 2,430 Michigan
 
 1. Install R (RStudio optional) and download this repository (**Code → Download ZIP**).
 2. Run `si544_final.R`, then `si544_extension.R`, then `si544_maps.R` (in RStudio: **Source with Echo**). Missing packages install automatically; the maps script downloads tract boundaries with `tigris`.
-3. The ACS file is included, so no Census API key is needed.
+3. For the walksheds: `pip install osmnx geopandas matplotlib`, then `python si544_walksheds.py` (it reads the Census boundary files straight from census.gov if they are not in the folder).
+4. The ACS file is included, so no Census API key is needed.
 
 ## Feedback that shaped the extension
 
