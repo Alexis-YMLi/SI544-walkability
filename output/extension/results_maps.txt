@@ -1,0 +1,68 @@
+[1] 2430
+
+	Moran I test under randomisation
+
+data:  map_dat$resid  
+weights: lw  n reduced by no-neighbour observations
+  
+
+Moran I statistic standard deviate = 35.292, p-value < 2.2e-16
+alternative hypothesis: greater
+sample estimates:
+Moran I statistic       Expectation          Variance 
+     0.4507778013     -0.0004125413      0.0001634449 
+
+
+Higher than predicted, next to higher   Lower than predicted, next to lower 
+                                  238                                   190 
+                      Mixed (outlier)                       Not significant 
+                                   42                                  1960 
+     county                                  lisa   n
+1     Wayne Higher than predicted, next to higher 133
+2    Macomb Higher than predicted, next to higher  38
+3   Genesee Higher than predicted, next to higher  23
+4   Saginaw Higher than predicted, next to higher  18
+5      Kent Higher than predicted, next to higher  10
+6   Berrien Higher than predicted, next to higher   9
+7  Muskegon Higher than predicted, next to higher   3
+8   Oakland Higher than predicted, next to higher   2
+9 St. Clair Higher than predicted, next to higher   2
+# A tibble: 10 x 2
+       k loo_rmse
+   <dbl>    <dbl>
+ 1    40     3.06
+ 2    50     3.05
+ 3    60     3.06
+ 4    75     3.09
+ 5   100     3.16
+ 6   150     3.23
+ 7   200     3.28
+ 8   300     3.36
+ 9   450     3.46
+10   600     3.53
+[1] 50
+       walk 
+-0.08276597 
+    Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
+-1.81008 -0.45144 -0.19842 -0.18983  0.08013  1.32869 
+
+       Negative (|t| >= 1.96) Not distinguishable from zero 
+                          377                          1974 
+       Positive (|t| >= 1.96) 
+                           79 
+# A tibble: 13 x 5
+   county         n median_local_slope share_negative share_positive
+   <chr>      <int>              <dbl>          <dbl>          <dbl>
+ 1 Washtenaw     89           -0.349           0.371          0     
+ 2 Kent         111           -0.314           0.288          0     
+ 3 Ingham        69           -0.246           0.145          0     
+ 4 Oakland      324           -0.227           0.188          0.0185
+ 5 Wayne        500           -0.184           0.074          0.058 
+ 6 Ottawa        42           -0.140           0.0952         0     
+ 7 St. Clair     47           -0.0810          0              0     
+ 8 Berrien       43           -0.00907         0              0     
+ 9 Kalamazoo     45            0.0208          0              0.0222
+10 Livingston    56            0.0481          0.0714         0     
+11 Macomb       188            0.0970          0              0.0691
+12 Saginaw       51            0.136           0              0     
+13 Genesee      122            0.191           0              0.131 
