@@ -1,0 +1,3 @@
+tract,GEOID,walkability,median_income,pct_inactive,pct_no_car,walkshed_km2,detour_index,street_km_reached,destinations_reached,reached_shop,reached_food_and_drink,reached_school_or_library,reached_health,reached_park_or_recreation,reached_bus_stop,destinations_within_1200m_crow_flies,share_reached_near_side_of_freeway,share_reached_far_side_of_freeway,freeways_in_circle
+"Ann Arbor, tract 4005",26161400500,15.39,33972,20.9,26.4,2.88,0.64,145.4,362,105,128,13,8,24,76,479,,,none
+"Detroit, tract 5234",26163523400,15.44,41685,32.8,38.6,2.42,0.54,106.0,139,49,29,7,4,7,41,175,0.69,0.19,Edward J Jeffries Fwy; Fisher Fwy; I- 75; I- 96
